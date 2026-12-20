@@ -93,3 +93,28 @@ document.querySelector("#unitToggle").addEventListener("click", function () {
     renderCurrent(sampleWeather.current);
     renderForecast(sampleWeather.daily);
 });
+
+
+// Search form
+const searchForm = document.querySelector("#search-form");
+const cityInput = document.querySelector("#city-search");
+const searchMessage = document.querySelector("#search-message");
+
+searchForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const cityName = cityInput.value.trim();
+
+    if (cityName === "") {
+        searchMessage.textContent = "Please enter a city name.";
+        return;
+    }
+
+    sampleWeather.current.city = cityName;
+
+    renderCurrent(sampleWeather.current);
+
+    searchMessage.textContent = `Showing sample weather for ${cityName}.`;
+
+    cityInput.value = "";
+});
