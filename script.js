@@ -1,3 +1,4 @@
+
 const sampleWeather = {
     current: {
         city: "Port Harcourt",
@@ -18,16 +19,18 @@ const sampleWeather = {
     ]
 };
 
-function renderCurrent(data) {
-    document.querySelector("#city").textContent = data.city;
-    document.querySelector("#temperature").textContent = `${data.temperature}°C`;
-    document.querySelector("#condition").textContent = data.condition;
-    document.querySelector("#humidity").textContent = `${data.humidity}%`;
-    document.querySelector("#windSpeed").textContent = `${data.windSpeed} km/h`;
+// Temperature unit
+let unit = "C";
+
+function toFahrenheit(c) {
+    return Math.round((c * 9 / 5) + 32);
 }
 
-renderCurrent(sampleWeather.current);
+function convertTemperature(c) {
+    return unit === "C" ? `${c}°C` : `${toFahrenheit(c)}°F`;
+}
 
+// Weather emoji
 function getWeatherEmoji(condition) {
     const emojis = {
         sunny: "☀️",
@@ -39,17 +42,54 @@ function getWeatherEmoji(condition) {
     return emojis[condition.toLowerCase()] || "🌤️";
 }
 
+// Render current weather
+function renderCurrent(data) {
+    document.querySelector("#city").textContent = data.city;
+    document.querySelector("#temperature").textContent =
+        convertTemperature(data.temperature);
+    document.querySelector("#condition").textContent = data.condition;
+    document.querySelector("#humidity").textContent = `${data.humidity}%`;
+    document.querySelector("#windSpeed").textContent = `${data.windSpeed} km/h`;
+    document.querySelector("#weather-icon").textContent =
+        getWeatherEmoji(data.condition);
+}
+
+// Render forecast
 function renderForecast(days) {
     const forecastContainer = document.querySelector("#forecast");
 
     forecastContainer.innerHTML = days.map(day => `
-        <div class="forecast-card">
-            <h3>${new Date(day.date).toLocaleDateString('en-IN', { weekday: 'short' })}</h3>
-            <p>${getWeatherEmoji(day.condition)}</p>
-            <p>${day.temperature}°C</p>
+        <article class="forecast-card">
+            <h3 class="forecast-day">
+                ${new Date(day.date).toLocaleDateString("en-IN", {
+                    weekday: "short",
+                    timeZone: "UTC"
+                })}
+            </h3>
+
+            <span class="forecast-icon">
+                ${getWeatherEmoji(day.condition)}
+            </span>
+
+            <p class="forecast-temp">
+                ${convertTemperature(day.temperature)}
+            </p>
+
             <p>${day.condition}</p>
-        </div>
+        </article>
     `).join("");
 }
 
+// Initial rendering
+renderCurrent(sampleWeather.current);
 renderForecast(sampleWeather.daily);
+
+// Celsius / Fahrenheit toggle
+document.querySelector("#unitToggle").addEventListener("click", function () {
+    unit = unit === "C" ? "F" : "C";
+
+    this.textContent = unit === "C" ? "Switch to °F" : "Switch to °C";
+
+    renderCurrent(sampleWeather.current);
+    renderForecast(sampleWeather.daily);
+});

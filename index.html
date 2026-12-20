@@ -7,20 +7,17 @@
     <meta name="description" content="WeatherNow - Check current weather and weekly forecasts.">
 
     <title>WeatherNow | Weather Dashboard</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
 
+<body>
     <main class="weather-dashboard">
 
-        <!-- Header -->
         <header class="dashboard-header">
             <h1 class="app-name">WeatherNow</h1>
             <p class="app-description">Your daily weather companion</p>
         </header>
 
-        <!-- City Search -->
         <section class="search-section">
             <form class="search-form" id="search-form">
                 <label for="city-search">Search for a city</label>
@@ -37,23 +34,28 @@
                         Search
                     </button>
                 </div>
+
+                <p id="search-message" role="status"></p>
             </form>
         </section>
 
-        <!-- Current Weather -->
         <section class="current-weather" aria-label="Current weather">
-            <div id="forecast"></div>
+
+            <button type="button" id="unitToggle">
+                Switch to °F
+            </button>
+
             <div class="weather-location">
-                <h2 class="city-name">Port Harcourt</h2>
-                <p class="weather-date">Monday, December 16</p>
+                <h2 class="city-name" id="city"></h2>
+                <p class="weather-date" id="weather-date"></p>
             </div>
 
             <div class="weather-main">
-                <span class="weather-icon" aria-hidden="true">⛅</span>
+                <span class="weather-icon" id="weather-icon" aria-hidden="true"></span>
 
                 <div class="temperature-container">
-                    <p class="current-temp">28°C</p>
-                    <p class="weather-condition">Partly Cloudy</p>
+                    <p class="current-temp" id="temperature"></p>
+                    <p class="weather-condition" id="condition"></p>
                 </div>
             </div>
 
@@ -61,78 +63,23 @@
 
                 <div class="weather-detail">
                     <span class="detail-label">Humidity</span>
-                    <p class="humidity-value">75%</p>
+                    <p class="humidity-value" id="humidity"></p>
                 </div>
 
                 <div class="weather-detail">
                     <span class="detail-label">Wind Speed</span>
-                    <p class="wind-value">12 km/h</p>
+                    <p class="wind-value" id="windSpeed"></p>
                 </div>
 
             </div>
-
         </section>
 
-        <!-- Seven-Day Forecast -->
         <section class="forecast-section">
-
             <h2 class="section-title">7-Day Forecast</h2>
 
-            <div class="forecast-container">
-
-                <article class="forecast-card">
-                    <h3 class="forecast-day">Mon</h3>
-                    <span class="forecast-icon" aria-hidden="true">☀️</span>
-                    <p class="forecast-temp">30°C</p>
-                    <p class="forecast-min">24°C</p>
-                </article>
-
-                <article class="forecast-card">
-                    <h3 class="forecast-day">Tue</h3>
-                    <span class="forecast-icon" aria-hidden="true">🌧️</span>
-                    <p class="forecast-temp">27°C</p>
-                    <p class="forecast-min">23°C</p>
-                </article>
-
-                <article class="forecast-card">
-                    <h3 class="forecast-day">Wed</h3>
-                    <span class="forecast-icon" aria-hidden="true">⛅</span>
-                    <p class="forecast-temp">29°C</p>
-                    <p class="forecast-min">24°C</p>
-                </article>
-
-                <article class="forecast-card">
-                    <h3 class="forecast-day">Thu</h3>
-                    <span class="forecast-icon" aria-hidden="true">☁️</span>
-                    <p class="forecast-temp">26°C</p>
-                    <p class="forecast-min">22°C</p>
-                </article>
-
-                <article class="forecast-card">
-                    <h3 class="forecast-day">Fri</h3>
-                    <span class="forecast-icon" aria-hidden="true">🌦️</span>
-                    <p class="forecast-temp">28°C</p>
-                    <p class="forecast-min">23°C</p>
-                </article>
-
-                <article class="forecast-card">
-                    <h3 class="forecast-day">Sat</h3>
-                    <span class="forecast-icon" aria-hidden="true">☀️</span>
-                    <p class="forecast-temp">31°C</p>
-                    <p class="forecast-min">25°C</p>
-                </article>
-
-                <article class="forecast-card">
-                    <h3 class="forecast-day">Sun</h3>
-                    <span class="forecast-icon" aria-hidden="true">⛅</span>
-                    <p class="forecast-temp">29°C</p>
-                    <p class="forecast-min">24°C</p>
-                </article>
-
-            </div>
+            <div id="forecast" class="forecast-container"></div>
         </section>
 
-        <!-- Footer -->
         <footer class="dashboard-footer">
             <p>WeatherNow &copy; 2026. All rights reserved.</p>
         </footer>
